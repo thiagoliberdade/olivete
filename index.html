@@ -14,7 +14,7 @@ button{font:inherit;font-size:20px;min-height:56px;margin-top:18px;border:0;back
 <script>
 (() => {
   const q = i => document.getElementById(i), sub = crypto.subtle, b64 = u => btoa(String.fromCharCode(...u)), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const arq = fetch('conteudo.bin').then(r => { if (!r.ok) throw Error('rede'); return r.arrayBuffer(); }); arq.catch(() => {});
+  const arq = fetch('conteudo.bin', { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error('rede'); return r.arrayBuffer(); }); arq.catch(() => {});
   const abre = async (raw, d) => { const k = await sub.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), t = await sub.decrypt({ name: 'AES-GCM', iv: d.slice(16, 28) }, k, d.slice(28)); return new TextDecoder().decode(t); };
   const mostra = h => { document.open(); document.write(h); document.close(); };
   const guarda = v => { try { if (v === undefined) return sessionStorage.getItem('acesso'); v ? sessionStorage.setItem('acesso', v) : sessionStorage.removeItem('acesso'); } catch { return null; } };
